@@ -30,6 +30,13 @@
   .small{font-size:1rem;color:#C4B9A2;margin:26px 0 0;}
   .small a{color:#E3BC5E;}
 </style>
+<!-- Google Analytics (GA4): visits, traffic source and clicks on WhatsApp / call buttons. Form contents are never sent. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-88KT0P61CP"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-88KT0P61CP');
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://wa.me"],a[href^="tel:"]');if(!a)return;gtag('event',a.getAttribute('href').indexOf('tel:')===0?'call_click':'whatsapp_click',{link_class:(a.className||'').toString().slice(0,40)});},true);
+</script>
 </head>
 <body>
 <main>
