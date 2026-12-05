@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>ברזילי אירועים ונופש — פסטיבלי מורשת ונופש מאורגן לגמלאים</title>
-<meta name="description" content="עסק משפחתי ותיק עם עשרות שנים של ניסיון בהפקת פסטיבלי מורשת, חגיגות ונופש מאורגן לקהל הגמלאים — פרטיים ומוסדיים, בכל רחבי הארץ. מזמורי תימן, פניני מרוקו, יום האישה ועוד." />
+<meta name="description" content="נופש מאורגן לגמלאים ופסטיבלי מורשת מאז 1995: פניני מרוקו, מזמורי תימן, יום האישה וימי כיף. הפקות בכל הארץ, ליווי צמוד ויחס אישי." />
 
 <link rel="canonical" href="https://barzilay-e.com/" />
 <meta property="og:title" content="ברזילי אירועים ונופש" />
@@ -26,7 +26,12 @@
       "@type": "TravelAgency",
       "@id": "https://barzilay-e.com/#org",
       "name": "ברזילי אירועים ונופש",
-      "alternateName": "Barzilay Events & Travel",
+      "alternateName": [
+        "Barzilay Events & Travel",
+        "ברזילאי אירועים ונופש",
+        "ברזילי אירועים",
+        "Barzilai Events"
+      ],
       "url": "https://barzilay-e.com/",
       "logo": "https://barzilay-e.com/logo.png",
       "image": "https://barzilay-e.com/og-image.jpg",
@@ -38,8 +43,10 @@
         "@type": "PostalAddress",
         "streetAddress": "רמז 6",
         "addressLocality": "אזור",
+        "postalCode": "5801540",
         "addressCountry": "IL"
       },
+      "hasMap": "https://www.google.com/maps?cid=997699925861381967",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -71,7 +78,46 @@
       "sameAs": [
         "https://www.facebook.com/barzilaymorocco/",
         "https://www.facebook.com/barzilaytiamnim/",
-        "https://www.facebook.com/barzilayevents/"
+        "https://www.facebook.com/barzilayevents/",
+        "https://www.google.com/maps?cid=997699925861381967"
+      ]
+    },
+    {
+      "@type": "Event",
+      "@id": "https://barzilay-e.com/#nof-hagalil-2026",
+      "name": "סוף שבוע חגיגי בנוף הגליל",
+      "description": "שני לילות במלון פלאז׳ה נוף הגליל, חמישי עד מוצאי שבת, חצי פנסיון וארוחת צהריים בשבת, קבלת שבת חגיגית, הרצאה ומופעים. אפשרות להסעה באוטובוס תיירים.",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-26",
+      "eventStatus": "https://schema.org/EventScheduled",
+      "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+      "location": {
+        "@type": "Hotel",
+        "name": "מלון פלאז׳ה נוף הגליל",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "נוף הגליל",
+          "addressCountry": "IL"
+        }
+      },
+      "image": "https://barzilay-e.com/nof-hagalil-2026.jpg",
+      "offers": {
+        "@type": "Offer",
+        "price": "1390",
+        "priceCurrency": "ILS",
+        "description": "לאדם בחדר זוגי",
+        "availability": "https://schema.org/InStock",
+        "url": "https://barzilay-e.com/#gallery"
+      },
+      "organizer": {
+        "@id": "https://barzilay-e.com/#org"
+      },
+      "performer": [
+        { "@type": "Person", "name": "אליאס אספניולי" },
+        { "@type": "Person", "name": "חן מרציאנו" },
+        { "@type": "Person", "name": "אהרון ירימי" },
+        { "@type": "Person", "name": "אמנון בארי" },
+        { "@type": "Person", "name": "משה בן מוש" }
       ]
     },
     {
@@ -286,6 +332,7 @@
     text-align:right;direction:rtl;background:linear-gradient(0deg,rgba(10,46,43,.94),transparent);}
   .slide-inner .cap small{display:block;font-weight:400;font-size:.8125rem;color:var(--gold-bright);margin-top:2px;}
   @media(max-width:520px){.slide-inner img{height:430px;}}
+  .slide-info{margin:10px 4px 0;text-align:center;font-size:.875rem;line-height:1.45;color:#3F372B;}
 
   .car-arrow{position:absolute;top:calc(250px - 26px);z-index:5;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;
     background:var(--teal);color:var(--gold-bright);font-size:1.875rem;line-height:1;display:flex;align-items:center;justify-content:center;
@@ -550,11 +597,6 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="car-viewport" dir="ltr">
         <div class="car-track" id="track">
 
-          <div class="slide" data-end="2026-12-02"><button type="button" class="slide-inner" onclick="openLb('morocco-eilat-2026.jpg')">
-            <span class="sold" aria-hidden="true">אזלו המקומות</span>
-            <picture><source type="image/webp" srcset="w/morocco-eilat-2026-360.webp 360w, w/morocco-eilat-2026.webp 600w" sizes="(max-width:520px) 90vw, (max-width:900px) 46vw, 330px" /><img decoding="async" loading="lazy" src="morocco-eilat-2026.jpg" alt="אזלו המקומות. פלייר פסטיבל פניני מרוקו באילת 2026, 29.11 עד 2.12, ארבעה ימים ושלושה לילות, ימים ראשון עד רביעי. מלון לאונרדו קלאב הכל כלול או מלון ורט חצי פנסיון. מופיעים בין היתר: סימו לוי, בנימין בוזגלו, פטי שרלי, אליאס אספניולי, נביל קארים, אמיר שוהר, אלחי לגריסי, סופיה, ושלישי שמח עם ירון אילן. מחיר מיוחד: 1,990 שקלים לאדם, כולל הסעות וביטוח. לפרטים: 03-559-0765." /></picture>
-            <span class="cap">פניני מרוקו 2026<small>אילת · 29.11–2.12.26 · אזלו המקומות</small></span></button></div>
-
           <div class="slide" data-end="2026-12-06"><button type="button" class="slide-inner" onclick="openLb('teiman-hanukah-2026.jpg')">
             <picture><source type="image/webp" srcset="w/teiman-hanukah-2026-360.webp 360w, w/teiman-hanukah-2026.webp 600w" sizes="(max-width:520px) 90vw, (max-width:900px) 46vw, 330px" /><img decoding="async" loading="lazy" src="teiman-hanukah-2026.jpg" alt="פלייר יום כיף מזמורי תימן, מסיבת חנוכה, ביום ראשון 6.12.26 בגן האירועים קסאנדו בצומת סגולה. המופע המרכזי: ציון גולן, וגם יוני ניסים ואמיר שוהר. טקס זאפה, חפלה תימנית, הדלקת נר, ארוחת צהריים עשירה וסופגנייה. 285 שקלים לאדם כולל הסעה הלוך ושוב. לפרטים: 03-559-0765." /></picture>
             <span class="cap">חנוכה תימנית<small>קסאנדו · 6.12.26</small></span></button></div>
@@ -565,7 +607,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 
           <div class="slide" data-end="2026-12-26"><button type="button" class="slide-inner" onclick="openLb('nof-hagalil-2026.jpg')">
             <picture><source type="image/webp" srcset="w/nof-hagalil-2026-360.webp 360w, w/nof-hagalil-2026.webp 600w" sizes="(max-width:520px) 90vw, (max-width:900px) 46vw, 330px" /><img decoding="async" loading="lazy" src="nof-hagalil-2026.jpg" alt="פלייר סוף שבוע חגיגי בנוף הגליל, חו״ל בישראל, 24 עד 26.12.26, חמישי עד מוצאי שבת, שני לילות במלון פלאז׳ה נוף הגליל. חצי פנסיון וארוחת צהריים בשבת, אפשרות להסעה, קבלת שבת חגיגית והרצאה. אמנים: אליאס אספניולי, חן מרציאנו, אהרון ירימי, אמנון בארי ומשה בן מוש. 1,390 שקלים לאדם בחדר זוגי. לפרטים: 03-559-0765." /></picture>
-            <span class="cap">סוף שבוע חגיגי בנוף הגליל<small>פלאז׳ה · 24–26.12.26</small></span></button></div>
+            <span class="cap">סוף שבוע חגיגי בנוף הגליל<small>פלאז׳ה · 24–26.12.26</small></span></button>
+            <p class="slide-info">24–26.12.26 · מלון פלאז׳ה נוף הגליל · 1,390 ₪ לאדם בחדר זוגי · חצי פנסיון וארוחת צהריים בשבת · אפשרות להסעה באוטובוס תיירים</p></div>
 
           <div class="slide" data-end="2027-02-11"><button type="button" class="slide-inner land" onclick="openLb('golden-eilat-vert-2027.jpg')">
             <picture><source type="image/webp" srcset="w/golden-eilat-vert-2027.webp" /><img decoding="async" loading="lazy" src="golden-eilat-vert-2027.jpg" alt="חוברת נופש הזהב באילת, מלון VERT, 7 עד 11.2.27, חמישה ימים וארבעה לילות. הפקה סגורה לקבוצת תיגבור, לא פתוחה להרשמה לקהל הרחב." /></picture>
@@ -589,12 +632,12 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <h3 class="past-h">גאים במה שכבר עשינו</h3>
     <p class="past-p">מבחר מההפקות שחגגנו יחד בשנה האחרונה. לחצו להגדלה</p>
     <div class="past-grid">
+      <button type="button" class="past-tile" onclick="openLb('morocco-eilat-2026.jpg')"><picture><source type="image/webp" srcset="w/morocco-eilat-2026-360.webp 360w, w/morocco-eilat-2026.webp 600w" sizes="(max-width:520px) 46vw, (max-width:900px) 30vw, 170px" /><img decoding="async" loading="lazy" src="morocco-eilat-2026.jpg" alt="פלייר פסטיבל פניני מרוקו באילת 2026, 29.11 עד 2.12.26, ארבעה ימים ושלושה לילות במלון לאונרדו קלאב הכל כלול או במלון ורט חצי פנסיון. הופיעו בין היתר: סימו לוי, בנימין בוזגלו, פטי שרלי, אליאס אספניולי, נביל קארים, אמיר שוהר, אלחי לגריסי, סופיה, ושלישי שמח עם ירון אילן. המקומות אזלו." /></picture><span>פניני מרוקו<small>אילת · 2026</small></span></button>
       <button type="button" class="past-tile" onclick="openLb('teiman-deadsea.jpg')"><picture><source type="image/webp" srcset="w/teiman-deadsea-360.webp 360w, w/teiman-deadsea.webp 600w" sizes="(max-width:520px) 46vw, (max-width:900px) 30vw, 170px" /><img decoding="async" loading="lazy" src="teiman-deadsea.jpg" alt="פלייר פסטיבל מזמורי תימן בים המלח, מלון בראון, בתאריכים 30.8 עד 2.9.26, באופי הסליחות. מופיעים: ציון גולן, מרים צפרי, גיא יהוד, ראם כהן, אמיר שוהר, יוני ניסים ולהקת סעי יונה. חצי פנסיון דלוקס, טקס זאפה, סליחות ופיוטים כל יום. מחיר מבצע: 1,890 שקלים לאדם בחדר זוגי." /></picture><span>מזמורי תימן<small>ים המלח · סליחות 2026</small></span></button>
       <button type="button" class="past-tile" onclick="openLb('teiman-tiberias.jpg')"><picture><source type="image/webp" srcset="w/teiman-tiberias-360.webp 360w, w/teiman-tiberias.webp 600w" sizes="(max-width:520px) 46vw, (max-width:900px) 30vw, 170px" /><img decoding="async" loading="lazy" src="teiman-tiberias.jpg" alt="פלייר פסטיבל מזמורי תימן בטבריה, מלון לאונרדו קלאב, בתאריכים 28.6 עד 1.7, נופש בן 4 ימים ו-3 לילות על בסיס הכל כלול דלוקס. הופיעו: אבי סינואני, ציון גולן, נעמי מליחי, אביחי מליחי, אמיר שוהר, יששי מעודה ואליאס אספניולי. המחיר במבצע: 1,990 שקלים לאדם בחדר זוגי, כולל אוטובוס." /></picture><span>מזמורי תימן<small>טבריה · 2026</small></span></button>
       <button type="button" class="past-tile" onclick="openLb('zemer-vetzhok.jpg')"><picture><source type="image/webp" srcset="w/zemer-vetzhok-360.webp 360w, w/zemer-vetzhok.webp 600w" sizes="(max-width:520px) 46vw, (max-width:900px) 30vw, 170px" /><img decoding="async" loading="lazy" src="zemer-vetzhok.jpg" alt="פלייר פסטיבל הזמר והצחוק בנתניה, מלון הסוויטות רמדה על חוף הים, בתאריכים 23 עד 25.6.26, שלושה ימים הכוללים טיולים והופעות. הופיעו: אליאס אספניולי, אבי סינואני, אסף אשתר ואלביס פרסלי הישראלי. מחיר מבצע: 1,420 שקלים לאדם בחדר זוגי, כולל אוטובוס תיירים וביטוח." /></picture><span>פסטיבל הזמר והצחוק<small>נתניה · 2026</small></span></button>
       <button type="button" class="past-tile" onclick="openLb('womensday-eilat.jpg')"><picture><source type="image/webp" srcset="w/womensday-eilat-360.webp 360w, w/womensday-eilat.webp 600w" sizes="(max-width:520px) 46vw, (max-width:900px) 30vw, 170px" /><img decoding="async" loading="lazy" src="womensday-eilat.jpg" alt="פלייר חגיגות יום האישה הבינלאומי באילת, מלון לאונרדו קלאב, בתאריכים 14 עד 16 באפריל 2026, שלושה ימים על בסיס הכל כלול. הופיעו: יונאב יצחק, חן גואטה, הזמרת היוונייה סופיה ורועי ברקן. מחיר מבצע: 1,190 שקלים לאדם בחדר זוגי, כולל הסעות וביטוח." /></picture><span>חגיגות יום האישה<small>אילת · 2026</small></span></button>
       <button type="button" class="past-tile" onclick="openLb('hanukah-dayfun-2025.jpg')"><picture><source type="image/webp" srcset="w/hanukah-dayfun-2025-360.webp 360w, w/hanukah-dayfun-2025.webp 600w" sizes="(max-width:520px) 46vw, (max-width:900px) 30vw, 170px" /><img decoding="async" loading="lazy" src="hanukah-dayfun-2025.jpg" alt="פלייר מסיבת חנוכה, יום כיף בגן האירועים קסאנדו בצומת סגולה, 16.12.25. הופיעו: נחום חבר, שלומי סרנגה והלהקה, וגיא יהוד." /></picture><span>מסיבת חנוכה<small>קסאנדו · 2025</small></span></button>
-      <button type="button" class="past-tile" onclick="openLb('morocco-eilat-2025.jpg')"><picture><source type="image/webp" srcset="w/morocco-eilat-2025-360.webp 360w, w/morocco-eilat-2025.webp 600w" sizes="(max-width:520px) 46vw, (max-width:900px) 30vw, 170px" /><img decoding="async" loading="lazy" src="morocco-eilat-2025.jpg" alt="פלייר פסטיבל פניני מרוקו באילת 2025, מלון לאונרדו קלאב, 30.11 עד 3.12. הופיעו: חיים זריהן, סימו לוי, חלומה, נדיה אל גרגאבי, עמי אבו, יולנדה, נביל קארים, פטי שרלי, חן גואטה ובהנחיית ירון אילן." /></picture><span>פניני מרוקו<small>אילת · 2025</small></span></button>
     </div>
   </div>
 
@@ -842,7 +885,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 <!-- lightbox -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="תצוגה מוגדלת של פלייר">
   <button class="lb-close" id="lbClose" type="button" aria-label="סגירת התצוגה המוגדלת">×</button>
-  <img id="lbImg" src="" alt="" />
+  <img id="lbImg" alt="" />
 </div>
 
 <script>
@@ -865,6 +908,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   }
   function closeLb(){
     lb.classList.remove('open'); document.body.style.overflow='';
+    lbImg.removeAttribute('src'); lbImg.alt='';
     if(lastFocus) lastFocus.focus();
     if(!paused) startAuto();
   }
