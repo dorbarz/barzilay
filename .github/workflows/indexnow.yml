@@ -1,0 +1,33 @@
+# After every update to the site, tell Bing (IndexNow) which pages exist.
+# Waits ~90 seconds so GitHub Pages publishes the new version first.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wait for GitHub Pages to publish
+        run: sleep 90
+
+      - name: Send sitemap URLs to IndexNow
+        env:
+          HOST: barzilay-e.com
+          KEY: f83249d43a5a9404350ac2cd1ce62191
+        run: |
+          set -euo pipefail
+          urls=$(curl -fsSL "https://$HOST/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -e 's#<loc>##' -e 's#</loc>##')
+          json_urls=$(printf '%s\n' "$urls" | sed 's/.*/"&"/' | paste -sd, -)
+          body="{\"host\":\"$HOST\",\"key\":\"$KEY\",\"keyLocation\":\"https://$HOST/$KEY.txt\",\"urlList\":[$json_urls]}"
+          echo "$body"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://api.indexnow.org/indexnow" \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$body")
+          echo "IndexNow response: $code"
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
