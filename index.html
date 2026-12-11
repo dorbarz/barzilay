@@ -35,7 +35,7 @@
       "url": "https://barzilay-e.com/",
       "logo": "https://barzilay-e.com/logo.png",
       "image": "https://barzilay-e.com/og-image.jpg",
-      "description": "עסק משפחתי מאזור שנוסד ב-1995 ומפיק פסטיבלי מורשת ונופש מאורגן לגמלאים בכל הארץ: פסטיבל פניני מרוקו, פסטיבל מזמורי תימן, חגיגות יום האישה, פסטיבל הזמר והצחוק וימי כיף.",
+      "description": "עסק משפחתי מהעיר אזור שנוסד ב-1995 ומפיק פסטיבלי מורשת ונופש מאורגן לגמלאים בכל הארץ: פסטיבל פניני מרוקו, פסטיבל מזמורי תימן, חגיגות יום האישה, פסטיבל הזמר והצחוק וימי כיף.",
       "telephone": "+972-3-559-0765",
       "email": "info@barzilay-e.com",
       "foundingDate": "1995",
@@ -183,7 +183,7 @@
           "name": "מי מפיק את פסטיבל פניני מרוקו ואת פסטיבל מזמורי תימן?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "שני הפסטיבלים הם הפקות מקוריות של ברזילי אירועים ונופש, עסק משפחתי מאזור שנוסד ב-1995. אנחנו בונים כל פסטיבל בעצמנו, מהבחירה באמנים ועד הליווי בשטח, במלונות באילת, בים המלח ובטבריה."
+            "text": "שני הפסטיבלים הם הפקות מקוריות של ברזילי אירועים ונופש, עסק משפחתי מהעיר אזור שנוסד ב-1995. אנחנו בונים כל פסטיבל בעצמנו, מהבחירה באמנים ועד הליווי בשטח, במלונות באילת, בים המלח ובטבריה."
           }
         },
         {
@@ -395,9 +395,10 @@
   @media(max-width:520px){.car-arrow{top:calc(215px - 24px);width:44px;height:44px;font-size:1.625rem;}}
 
   .car-bar{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px;flex-wrap:wrap;}
-  .car-dots{display:flex;gap:9px;}
-  .car-dots button{width:12px;height:12px;border-radius:50%;border:none;cursor:pointer;padding:0;background:#8E7C52;transition:background .2s,transform .2s;}
-  .car-dots button.on{background:var(--teal);transform:scale(1.3);}
+  .car-dots{display:flex;gap:0;}
+  .car-dots button{width:34px;height:44px;border:none;cursor:pointer;padding:0;background:none;display:flex;align-items:center;justify-content:center;}
+  .car-dots button::after{content:'';width:12px;height:12px;border-radius:50%;background:#8E7C52;transition:background .2s,transform .2s;}
+  .car-dots button.on::after{background:var(--teal);transform:scale(1.3);}
   .car-pause{display:inline-flex;align-items:center;gap:7px;background:var(--cream-card);border:1.5px solid var(--teal);
     color:var(--teal);font-family:inherit;font-weight:600;font-size:.9375rem;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px;}
   .car-pause:hover,.car-pause:focus-visible{background:var(--teal);color:var(--parchment);}
@@ -902,7 +903,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="faq-list">
       <div class="faq-item">
         <h3>מי מפיק את פסטיבל פניני מרוקו ואת פסטיבל מזמורי תימן?</h3>
-        <p>שני הפסטיבלים הם הפקות מקוריות של ברזילי אירועים ונופש, עסק משפחתי מאזור שנוסד ב-1995. אנחנו בונים כל פסטיבל בעצמנו, מהבחירה באמנים ועד הליווי בשטח, במלונות באילת, בים המלח ובטבריה.</p>
+        <p>שני הפסטיבלים הם הפקות מקוריות של ברזילי אירועים ונופש, עסק משפחתי מהעיר אזור שנוסד ב-1995. אנחנו בונים כל פסטיבל בעצמנו, מהבחירה באמנים ועד הליווי בשטח, במלונות באילת, בים המלח ובטבריה.</p>
       </div>
       <div class="faq-item">
         <h3>מה כולל נופש במלון?</h3>
@@ -1060,7 +1061,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     return window.__a11yStill === true ||
       (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   }
-  function startAuto(){ if(!timer && !paused && !reduced()) timer=setInterval(next,5000); }
+  function startAuto(){ if(!timer && !paused && !reduced()) timer=setInterval(next,8000); }
   function stopAuto(){ if(timer){ clearInterval(timer); timer=null; } }
   function restartAuto(){ stopAuto(); startAuto(); }
 
@@ -1077,6 +1078,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   document.getElementById('carPrev').onclick=function(){ prev(); if(!paused) restartAuto(); };
   carousel.addEventListener('mouseenter', stopAuto);
   carousel.addEventListener('mouseleave', function(){ if(!paused) startAuto(); });
+  carousel.addEventListener('touchstart', function(){ if(!paused) setPaused(true); }, {passive:true});
   carousel.addEventListener('focusin', stopAuto);
   carousel.addEventListener('focusout', function(){ if(!paused) startAuto(); });
 

@@ -30,10 +30,10 @@
   html.a11y-fs-4 { font-size: 135%; }
 
   /* --- גווני אפור --- */
-  html.a11y-gray body { filter: grayscale(100%); }
+  html.a11y-gray { filter: grayscale(100%); }
 
   /* --- ניגודיות שלילית --- */
-  html.a11y-invert body { filter: invert(100%) hue-rotate(180deg); }
+  html.a11y-invert { filter: invert(100%) hue-rotate(180deg); }
   html.a11y-invert img, html.a11y-invert video { filter: invert(100%) hue-rotate(180deg); }
 
   /* --- ניגודיות גבוהה --- */
