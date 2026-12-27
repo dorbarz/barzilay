@@ -99,15 +99,16 @@
 }
 </script>
 <!-- Google Analytics (GA4): visits, traffic source and clicks on WhatsApp / call buttons. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-88KT0P61CP"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());gtag('config','G-88KT0P61CP');
+/* Count only real visits: live domain, no automated browsers, and not a device that opened the site once with ?notrack=1 (?notrack=0 undoes it). */
+window.bzTrack=(function(){var s=null;try{var m=/[?&]notrack=([01])/.exec(location.search);if(m){if(m[1]==='1')localStorage.setItem('bz_notrack','1');else localStorage.removeItem('bz_notrack');}s=localStorage.getItem('bz_notrack');}catch(e){}return !s&&!navigator.webdriver&&/(^|\.)barzilay-e\.com$/.test(location.hostname);})();
+if(window.bzTrack){var gs=document.createElement('script');gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id=G-88KT0P61CP';document.head.appendChild(gs);gtag('js',new Date());gtag('config','G-88KT0P61CP');}
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://wa.me"],a[href^="tel:"]');if(!a)return;var ev=a.getAttribute('href').indexOf('tel:')===0?'call_click':'whatsapp_click';gtag('event',ev,{link_class:(a.className||'').toString().slice(0,40)});if(window.clarity)clarity('event',ev);},true);
 </script>
 <!-- Microsoft Clarity: anonymous session recordings and heatmaps. -->
 <script>
-(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zh7nor2g9i");
+if(window.bzTrack)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zh7nor2g9i");
 </script>
 </head>
 <body>

@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="../pages.css" />
 <style>
   .phero{--hero-img:url(../w/hall-full.webp);}
-  .now-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+  .now-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;}
   .now{background:var(--cream-card);border:1px solid #DDCFAE;border-top:6px solid var(--gold);border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:8px;}
   .now.soon{border-top-color:var(--teal-line);}
   .now.sold{border-top-color:#A2967E;}
@@ -103,9 +103,9 @@
         {"@type": "Question", "name": "אילו הפקות יש לברזילי?",
          "acceptedAnswer": {"@type": "Answer", "text": "שתי הפקות הדגל שלנו הן פסטיבל פניני מרוקו ופסטיבל מזמורי תימן, שתיהן הפקות מקוריות של ברזילי. לצדן אנחנו מפיקים את חגיגות יום האישה הבינלאומי, את פסטיבל הזמר והצחוק, ימי כיף ומסיבות חג, סופי שבוע וסיורים, וגם נופש הזהב והפקות סגורות לקהילות, לוועדים ולארגונים. כולן לקהל הגמלאים, עם מיטב האמנים וליווי צמוד."}},
         {"@type": "Question", "name": "מתי ההפקה הבאה?",
-         "acceptedAnswer": {"@type": "Answer", "text": "ההפקה הבאה שפתוחה להרשמה היא פסטיבל מזמורי תימן באילת, 7–11.3.27, במלון לאונרדו קלאב אילת, הכל כלול, 1,990 ₪ לאדם בחדר זוגי. ממש לפניה, ב-3–4.3.27, חגיגות יום האישה במלון לאונרדו פלאזה ים המלח; הפרטים המלאים בקרוב."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "ההפקה הבאה היא פסטיבל פניני מרוקו בים המלח, 28.2–3.3.27, במלון לאונרדו פלאזה, 1,990 ₪ לאדם בחדר זוגי. מיד אחריה, ב-3–4.3.27, חגיגות יום האישה באותו מלון, 890 ₪ לאדם בחדר זוגי, וב-7–11.3.27 פסטיבל מזמורי תימן במלון לאונרדו קלאב אילת, הכל כלול, 1,990 ₪ לאדם בחדר זוגי. שלושתן פתוחות להרשמה."}},
         {"@type": "Question", "name": "מתי פסטיבל פניני מרוקו הבא?",
-         "acceptedAnswer": {"@type": "Answer", "text": "פסטיבל פניני מרוקו מתקיים בדרך כלל בסוף נובמבר או בתחילת דצמבר באילת. האחרון היה ב-29.11–2.12.26, במלון לאונרדו קלאב אילת ובמלון VERT. את המועד הבא נפרסם כאן ובעמוד פניני מרוקו ברגע שייסגר, ואפשר תמיד להתקשר ולשאול."}},
+         "acceptedAnswer": {"@type": "Answer", "text": "פסטיבל פניני מרוקו הבא הוא בים המלח, 28.2–3.3.27, במלון לאונרדו פלאזה. באילת הפסטיבל מתקיים בדרך כלל בסוף נובמבר או בתחילת דצמבר; האחרון שם היה ב-29.11–2.12.26, והמועד הבא עוד לא פורסם."}},
         {"@type": "Question", "name": "איך נרשמים?",
          "acceptedAnswer": {"@type": "Answer", "text": "בטלפון 03-559-0765, בוואטסאפ 054-236-2364 או דרך הרכז באזור שלכם. ההרשמה לא מתבצעת באתר. אנחנו זמינים בימים ראשון עד חמישי, 9:00 עד 17:00."}},
         {"@type": "Question", "name": "יש הפקות לארגונים?",
@@ -120,15 +120,16 @@
 }
 </script>
 <!-- Google Analytics (GA4): visits, traffic source and clicks on WhatsApp / call buttons. -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-88KT0P61CP"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());gtag('config','G-88KT0P61CP');
+/* Count only real visits: live domain, no automated browsers, and not a device that opened the site once with ?notrack=1 (?notrack=0 undoes it). */
+window.bzTrack=(function(){var s=null;try{var m=/[?&]notrack=([01])/.exec(location.search);if(m){if(m[1]==='1')localStorage.setItem('bz_notrack','1');else localStorage.removeItem('bz_notrack');}s=localStorage.getItem('bz_notrack');}catch(e){}return !s&&!navigator.webdriver&&/(^|\.)barzilay-e\.com$/.test(location.hostname);})();
+if(window.bzTrack){var gs=document.createElement('script');gs.async=true;gs.src='https://www.googletagmanager.com/gtag/js?id=G-88KT0P61CP';document.head.appendChild(gs);gtag('js',new Date());gtag('config','G-88KT0P61CP');}
 document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href^="https://wa.me"],a[href^="tel:"]');if(!a)return;var ev=a.getAttribute('href').indexOf('tel:')===0?'call_click':'whatsapp_click';gtag('event',ev,{link_class:(a.className||'').toString().slice(0,40)});if(window.clarity)clarity('event',ev);},true);
 </script>
 <!-- Microsoft Clarity: anonymous session recordings and heatmaps. -->
 <script>
-(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zh7nor2g9i");
+if(window.bzTrack)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zh7nor2g9i");
 </script>
 </head>
 <body>
@@ -172,7 +173,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
   <div class="wrap">
     <span><span class="khatam" aria-hidden="true"></span><b>מאז 1995</b>, עסק משפחתי מאזור</span>
     <span><span class="khatam" aria-hidden="true"></span><b>8–10</b> פסטיבלים והפקות בכל שנה</span>
-    <span><span class="khatam" aria-hidden="true"></span><b>4.9 בגוגל</b>, 91 ביקורות</span>
+    <span><span class="khatam" aria-hidden="true"></span><b>4.9 בגוגל</b>, 90 ביקורות</span>
   </div>
 </div>
 
@@ -186,15 +187,21 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="now-grid">
       <article class="now">
         <span class="st">פתוח להרשמה</span>
+        <h3>פסטיבל פניני מרוקו בים המלח</h3>
+        <p><b><span dir="ltr">28.2–3.3.27</span></b>, ראשון עד רביעי. שלושה לילות במלון לאונרדו פלאזה ים המלח, חצי פנסיון דלקס. חפלות עם סימו לוי, סאמיה סברי ממרוקו, ריימונד אבוקסיס ועוד, כולל הסעות. <b>1,990 ₪</b> לאדם בחדר זוגי.</p>
+        <a class="more" href="../pninei-maroko/#next">לכל הפרטים והאמנים</a>
+      </article>
+      <article class="now">
+        <span class="st">פתוח להרשמה</span>
+        <h3>חגיגות יום האישה בים המלח</h3>
+        <p><b><span dir="ltr">3–4.3.27</span></b>, רביעי וחמישי. יומיים במלון לאונרדו פלאזה ים המלח, פנסיון מלא, עם רון שובל, רגב הוד ואתי כרייף, כולל הסעות. <b>890 ₪</b> לאדם בחדר זוגי.</p>
+        <a class="more" href="../yom-haisha/#next">לכל הפרטים והאמנים</a>
+      </article>
+      <article class="now">
+        <span class="st">פתוח להרשמה</span>
         <h3>פסטיבל מזמורי תימן באילת</h3>
         <p><b><span dir="ltr">7–11.3.27</span></b>, ראשון עד חמישי. חמישה ימים וארבעה לילות במלון לאונרדו קלאב אילת, הכל כלול. הופעות וחפלות תימניות כל ערב, טקס זאפה ואוטובוס הלוך ושוב. <b>1,990 ₪</b> לאדם בחדר זוגי.</p>
         <a class="more" href="../mizmorei-teiman/#details">לכל הפרטים והאמנים</a>
-      </article>
-      <article class="now soon">
-        <span class="st">הפרטים המלאים בקרוב</span>
-        <h3>חגיגות יום האישה הבינלאומי</h3>
-        <p><b><span dir="ltr">3–4.3.27</span></b>, במלון לאונרדו פלאזה ים המלח, פנסיון מלא. התוכנית, האמנים והמחיר יפורסמו בקרוב.</p>
-        <a class="more" href="../yom-haisha/">על חגיגות יום האישה</a>
       </article>
     </div>
     <p class="now-note">בפברואר ובמרץ 2027 נצא גם לנופש הזהב באילת. זו הפקה סגורה לגמלאי קהילה תומכת (תיגבור), וההרשמה אליה דרך הקהילה בלבד.</p>
@@ -211,13 +218,13 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     <div class="series">
 
       <article class="sc">
-        <a class="sc-img" href="../morocco-eilat-2025.jpg" target="_blank" rel="noopener">
-          <picture><source type="image/webp" srcset="../w/morocco-eilat-2025-360.webp 360w, ../w/morocco-eilat-2025.webp 600w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 340px" /><img src="../morocco-eilat-2025.jpg" alt="פלייר פסטיבל פניני מרוקו באילת, 30.11–3.12.2025, לאונרדו קלאב ו-U מג'יק פאלאס, עם חיים זריהן, פטי שרלי, סימו לוי, חלומה לעייני ונדיה אל גרגבי ממרוקו, עמי אבו, נביל קארים, חן גואטה וירון אילן" width="900" height="1266" loading="lazy" decoding="async" /></picture>
+        <a class="sc-img" href="../morocco-deadsea-2027.jpg" target="_blank" rel="noopener">
+          <picture><source type="image/webp" srcset="../w/morocco-deadsea-2027-360.webp 360w, ../w/morocco-deadsea-2027.webp 600w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 340px" /><img src="../morocco-deadsea-2027.jpg" alt="פלייר פסטיבל פניני מרוקו בים המלח, 28.2 עד 3.3.27, ראשון עד רביעי, שלושה לילות וארבעה ימים במלון לאונרדו פלאזה ים המלח, חצי פנסיון דלקס וארוחת צהריים ביום ההגעה. אמנים: סימו לוי, סאמיה סברי ממרוקו, ריימונד אבוקסיס, עמי אבו, אבי כהן, אליאס אספניולי וחפלת צהריים עם אילן כהן והכינור. 1,990 שקלים לאדם בחדר זוגי, כולל הסעות הלוך ושוב וביטוח מטיילים. לפרטים: 03-559-0765." width="900" height="1266" loading="lazy" decoding="async" /></picture>
         </a>
         <div class="sc-body">
           <h3>פסטיבל פניני מרוקו</h3>
           <p class="where">אילת · ים המלח · טבריה</p>
-          <p>החפלה המרוקאית הגדולה שלנו והפקת הדגל של ברזילי. בכל שנה, לפחות מאז 2012, בדרך כלל בסוף נובמבר או בתחילת דצמבר באילת, ולאורך השנים גם בים המלח ובטבריה. האחרון התקיים באילת, <span dir="ltr">29.11–2.12.26</span>. מרוקו – בלי דרכון ובלי טיסה.</p>
+          <p>החפלה המרוקאית הגדולה שלנו והפקת הדגל של ברזילי. בכל שנה, לפחות מאז 2012, בדרך כלל בסוף נובמבר או בתחילת דצמבר באילת, ולאורך השנים גם בים המלח ובטבריה. הבא: ים המלח, <span dir="ltr">28.2–3.3.27</span>, ופתוח להרשמה. מרוקו – בלי דרכון ובלי טיסה.</p>
           <a class="more" href="../pninei-maroko/">לכל הפרטים על פניני מרוקו</a>
         </div>
       </article>
@@ -235,13 +242,13 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       </article>
 
       <article class="sc">
-        <a class="sc-img" href="../womensday-eilat.jpg" target="_blank" rel="noopener">
-          <picture><source type="image/webp" srcset="../w/womensday-eilat-360.webp 360w, ../w/womensday-eilat.webp 600w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 340px" /><img src="../womensday-eilat.jpg" alt="פלייר חגיגות יום האישה הבינלאומי באילת, 14–16.4.2026, לאונרדו קלאב אילת, עם יואב יצחק, ירון אילן עם חן גואטה והזמרת סופיה, ורועי ברקן" width="900" height="1266" loading="lazy" decoding="async" /></picture>
+        <a class="sc-img" href="../womensday-deadsea-2027.jpg" target="_blank" rel="noopener">
+          <picture><source type="image/webp" srcset="../w/womensday-deadsea-2027-360.webp 360w, ../w/womensday-deadsea-2027.webp 600w" sizes="(max-width:600px) 92vw, (max-width:900px) 46vw, 340px" /><img src="../womensday-deadsea-2027.jpg" alt="פלייר חגיגות יום האישה הבינלאומי בים המלח, 3 עד 4.3.27, רביעי וחמישי, במלון לאונרדו פלאזה ים המלח, פנסיון מלא וכניסה חופשית לספא. מופיעים: רון שובל, רגב הוד והשופטת בדימוס אתי כרייף, ותצוגת אופנה ודוכני מכירות. 890 שקלים לאדם בחדר זוגי, כולל הסעות וביטוח מטיילים. לפרטים: 03-559-0765." width="900" height="1252" loading="lazy" decoding="async" /></picture>
         </a>
         <div class="sc-body">
           <h3>חגיגות יום האישה</h3>
           <p class="where">ים המלח · אילת</p>
-          <p>יומיים–שלושה של פינוק, בילוי ומנוחה סביב יום האישה הבינלאומי: הופעות, הרצאות וחפלה. שנה אחרי שנה מאז 2013 בים המלח, ובשנתיים האחרונות באילת. הבא: <span dir="ltr">3–4.3.27</span>, הפרטים המלאים בקרוב.</p>
+          <p>יומיים–שלושה של פינוק, בילוי ומנוחה סביב יום האישה הבינלאומי: הופעות, הרצאות וחפלה. שנה אחרי שנה מאז 2013, ברוב השנים בים המלח. הבא: ים המלח, <span dir="ltr">3–4.3.27</span>, ופתוח להרשמה.</p>
           <a class="more" href="../yom-haisha/">לכל הפרטים על יום האישה</a>
         </div>
       </article>
@@ -311,7 +318,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
 
       <div class="yr"><h3>2027</h3><ul>
         <li><a href="../nofesh-hazahav/">נופש הזהב</a> – אילת – פברואר <span class="tag cl">סגורה</span></li>
-        <li><a href="../yom-haisha/">יום האישה</a> – ים המלח – מרץ <span class="tag">הפרטים בקרוב</span></li>
+        <li><a href="../pninei-maroko/">פניני מרוקו</a> – ים המלח – פברואר–מרץ <span class="tag op">פתוח להרשמה</span></li>
+        <li><a href="../yom-haisha/">יום האישה</a> – ים המלח – מרץ <span class="tag op">פתוח להרשמה</span></li>
         <li><a href="../mizmorei-teiman/">מזמורי תימן</a> – אילת – מרץ <span class="tag op">פתוח להרשמה</span></li>
         <li><a href="../nofesh-hazahav/">נופש הזהב</a> – אילת – מרץ <span class="tag cl">סגורה</span></li>
       </ul></div>
@@ -549,7 +557,7 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
       <div class="card"><div class="ic" aria-hidden="true"><span class="khatam"></span></div><div><h3>הסעות מהאזור</h3><p>ברוב ההפקות אוטובוס מפואר הלוך ושוב, ממרכזי הערים עד פתח המלון.</p></div></div>
       <div class="card"><div class="ic" aria-hidden="true"><span class="khatam"></span></div><div><h3>אין דמי ביטול</h3><p>עד 3 ימים לפני האירוע. ביטוח נסיעות לכל נוסע.</p></div></div>
       <div class="card"><div class="ic" aria-hidden="true"><span class="khatam"></span></div><div><h3>אפשר בתשלומים</h3><p>שאלו אותנו בטלפון על אפשרויות התשלום בהפקה שבחרתם.</p></div></div>
-      <div class="card"><div class="ic" aria-hidden="true"><span class="khatam"></span></div><div><h3>4.9 בגוגל</h3><p>91 ביקורות של אורחים שכבר חגגו איתנו. תודה לכל מי שבא איתנו כבר שנים.</p></div></div>
+      <div class="card"><div class="ic" aria-hidden="true"><span class="khatam"></span></div><div><h3>4.9 בגוגל</h3><p>90 ביקורות של אורחים שכבר חגגו איתנו. תודה לכל מי שבא איתנו כבר שנים.</p></div></div>
     </div>
   </div>
 </section>
@@ -562,8 +570,8 @@ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&
     </div>
     <div class="faq-list">
       <details open><summary>אילו הפקות יש לברזילי?</summary><p>שתי הפקות הדגל שלנו הן <a href="../pninei-maroko/">פסטיבל פניני מרוקו</a> ו<a href="../mizmorei-teiman/">פסטיבל מזמורי תימן</a>, שתיהן הפקות מקוריות של ברזילי. לצדן אנחנו מפיקים את חגיגות יום האישה הבינלאומי, את פסטיבל הזמר והצחוק, ימי כיף ומסיבות חג, סופי שבוע וסיורים, וגם נופש הזהב והפקות סגורות לקהילות, לוועדים ולארגונים. כולן לקהל הגמלאים, עם מיטב האמנים וליווי צמוד.</p></details>
-      <details><summary>מתי ההפקה הבאה?</summary><p>ההפקה הבאה שפתוחה להרשמה היא <a href="../mizmorei-teiman/">פסטיבל מזמורי תימן באילת</a>, <span dir="ltr">7–11.3.27</span>, במלון לאונרדו קלאב אילת, הכל כלול, 1,990 ₪ לאדם בחדר זוגי. ממש לפניה, ב-<span dir="ltr">3–4.3.27</span>, חגיגות יום האישה במלון לאונרדו פלאזה ים המלח; הפרטים המלאים בקרוב.</p></details>
-      <details><summary>מתי פסטיבל פניני מרוקו הבא?</summary><p><a href="../pninei-maroko/">פסטיבל פניני מרוקו</a> מתקיים בדרך כלל בסוף נובמבר או בתחילת דצמבר באילת. האחרון היה ב-<span dir="ltr">29.11–2.12.26</span>, במלון לאונרדו קלאב אילת ובמלון VERT. את המועד הבא נפרסם כאן ובעמוד פניני מרוקו ברגע שייסגר, ואפשר תמיד להתקשר ולשאול.</p></details>
+      <details><summary>מתי ההפקה הבאה?</summary><p>ההפקה הבאה היא <a href="../pninei-maroko/">פסטיבל פניני מרוקו בים המלח</a>, <span dir="ltr">28.2–3.3.27</span>, במלון לאונרדו פלאזה, 1,990 ₪ לאדם בחדר זוגי. מיד אחריה, ב-<span dir="ltr">3–4.3.27</span>, <a href="../yom-haisha/">חגיגות יום האישה</a> באותו מלון, 890 ₪ לאדם בחדר זוגי, וב-<span dir="ltr">7–11.3.27</span> <a href="../mizmorei-teiman/">פסטיבל מזמורי תימן</a> במלון לאונרדו קלאב אילת, הכל כלול, 1,990 ₪ לאדם בחדר זוגי. שלושתן פתוחות להרשמה.</p></details>
+      <details><summary>מתי פסטיבל פניני מרוקו הבא?</summary><p><a href="../pninei-maroko/">פסטיבל פניני מרוקו</a> הבא הוא בים המלח, <span dir="ltr">28.2–3.3.27</span>, במלון לאונרדו פלאזה. באילת הפסטיבל מתקיים בדרך כלל בסוף נובמבר או בתחילת דצמבר; האחרון שם היה ב-<span dir="ltr">29.11–2.12.26</span>, והמועד הבא עוד לא פורסם.</p></details>
       <details><summary>איך נרשמים?</summary><p>בטלפון <a href="tel:+97235590765" dir="ltr">03-559-0765</a>, בוואטסאפ <a data-wa href="https://wa.me/972542362364" target="_blank" rel="noopener" dir="ltr">054-236-2364</a> או דרך הרכז באזור שלכם. ההרשמה לא מתבצעת באתר. אנחנו זמינים בימים ראשון עד חמישי, 9:00 עד 17:00.</p></details>
       <details><summary>יש הפקות לארגונים?</summary><p>כן. אנחנו מפיקים <a href="../kvutzot/">נופש וימי כיף סגורים</a> לקהילות, לוועדי עובדים, לוועדי גמלאים ולמתנ"סים: רק חדרים במחיר קבוצתי, חדרים ואוטובוסים, או הפקה מלאה עם אמנים, בדרך כלל לקבוצות של 15 עד 20 חדרים ומעלה. הפקה סגורה פתוחה לחברי הקבוצה בלבד, וההרשמה אליה דרך הארגון.</p></details>
       <details><summary>ממתי ברזילי מפיקה פסטיבלים לגמלאים?</summary><p>ברזילי אירועים ונופש הוא עסק משפחתי מאזור, שפועל מאז 1995. הפלייר הוותיק ביותר שנשמר בארכיון שלנו הוא של הפסטיבל התימני בטבריה, ביוני 2010, ומאז 2012 יש בארכיון פליירים ותוכניות של <a href="../pninei-maroko/">פסטיבל פניני מרוקו</a> ושל <a href="../mizmorei-teiman/">פסטיבל מזמורי תימן</a> מכל שנה. בכל שנה אנחנו מפיקים 8–10 פסטיבלים והפקות.</p></details>
